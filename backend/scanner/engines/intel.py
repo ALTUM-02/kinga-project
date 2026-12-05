@@ -141,4 +141,4 @@ def enrich(res: Result, *, safe_browsing_key: str = "", virustotal_key: str = ""
         f, m = virustotal_file(res.sha256, virustotal_key)
         res.findings += f
         res.meta += m
-    return re
+    return res
