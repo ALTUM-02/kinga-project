@@ -1,0 +1,15 @@
+# /etc/systemd/system/kinga-backend.service
+[Unit]
+Description=Kinga Django API (gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/kinga-project/backend
+EnvironmentFile=/home/ubuntu/kinga-project/backend/.env
+ExecStart=/home/ubuntu/kinga-project/backend/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8010 --workers 3 --timeout 60
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
